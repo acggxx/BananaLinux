@@ -1167,6 +1167,63 @@
           "image": "assets/icon-64.png"
         }
       }
+    },
+    {
+     "id": "bananos-pc98",
+     "name": "BananOS-PC98",
+     "tile": "BananOS-PC98",
+     "kind": "app",
+     "developer": "zjz1012",
+     "genre": "Emulator",
+     "players": "1",
+     "releasedate": "20261223T013000",
+     "accent": "#c8503c",
+     "summary": "PC-98 games on both screens: the picture on top, a touch keyboard and touchpad below.",
+     "description": "A PC-98 (NEC PC-9801) emulator for the RG DS and RG DS Plus, built on the Kairo98 core (Neko Project 21/W with an HLE BIOS, so no system ROM is needed). The game runs on the top panel, aspect-fitted; the bottom panel is a touch keyboard in three pages (letters, symbols, PC-98 function and keypad keys), a touchpad and left/right mouse buttons. The pad maps A/B/X/Y to Z/X/C/Space, Start/Select to Enter/Esc, the D-pad to the arrows, L/R to the mouse buttons, L2/R2 to Shift/Ctrl and the left stick moves the mouse; F (Mode) with R/L saves or loads one of nine state slots (F + D-pad up/down picks the slot), F + Select saves a BMP screenshot to /data/screenshots, F + B hides the keyboard, F + Y shows the frame rate and F + R2 fast-forwards. Boot images from /data/roms/pc98 (hdi nhd thd slh hard disks, fdi fdd d88 88d d98 98d dcp dcu nfd hdm xdf floppies, cue ccd cdm mds nrg iso chd CDs; images may sit in subfolders): the app's tile opens a game picker, and installing also adds a PC-98 row to BananaOS's main menu so the same games start straight from the shelf with the performance clock profile. A CPU speed governor steps the emulated CPU down when a game busy-waits for a key so the frame rate stays at the PC-98's 56.4 Hz, and back up when there is headroom (autoClock in kairo98.conf; baseClock, gdcClock, cpuMultiple, skipMemoryCheck and ownBios for firmware/bios.rom are there too). Saves, settings and firmware stay in the app's folder across updates and removals; logs are in /data/banana/logs/kairo98/.",
+     "icon": "apps/bananos-pc98/icon.png",
+     "screenshots": [
+      "apps/bananos-pc98/screen-device.png"
+     ],
+     "devices": [
+      "rgds",
+      "rgds-plus"
+     ],
+     "release": {
+      "github": "zjz1012/bananos-pc98",
+      "tag_prefix": "v",
+      "asset": "bananos-pc98-{version}-aarch64.zip"
+     },
+     "package": {
+      "root": "bananos-pc98",
+      "dest": "/storage/.config/rocknixds/bananos-pc98",
+      "check": "bin/kairo98",
+      "keep": [
+       "kairo98.conf",
+       "firmware",
+       "home",
+       "states"
+      ],
+      "executable": [
+       "launch.sh",
+       "install.sh",
+       "store-remove.sh",
+       "bin/kairo98"
+      ],
+      "version_file": "VERSION",
+      "version_match": "([0-9]+(?:[.][0-9]+)*)",
+      "post_install": "install.sh",
+      "pre_remove": "store-remove.sh"
+     },
+     "menu": {
+      "system": "bananaspc98",
+      "folder": "/storage/.config/rocknixds/apps/bananaspc98",
+      "entry": "BananOS-PC98.sh",
+      "launch": "launch.sh",
+      "ports": false,
+      "media": {
+       "image": "assets/icon-256.png"
+      }
+     }
     }
   ]
 }
