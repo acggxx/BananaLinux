@@ -98,5 +98,10 @@
     "summary": "双屏 3DS 模拟器前端，使用 Mali Vulkan 驱动。v0.1.0 需要 7.2.7-banana 内核，RG DS Plus 待实测。",
     "description": "安装前请确认内核版本。作者在 RG DS 的 BananaOS 0.7.0 和 0.8.1 上验证了 v0.1.0，要求内核为 7.2.7-banana。RG DS Plus 兼容性尚未确认。系统更新若更换内核，需要等待匹配的驱动模块才能启动。\n\nNeroli 基于 Azahar 核心，上屏显示游戏，下屏支持触控。支持每款游戏 8 个即时存档槽、分屏分辨率设置和体感测试。游戏放入 roms/3ds，CIA 安装包放入 roms/3ds/cia。安装会调整系统 3DS 游戏栏的启动方式，卸载脚本会尝试恢复原入口。\n\n应用自带 Mali 内核模块和用户态驱动，无需另装 EasyCast。运行时会切换显卡驱动，退出时恢复 Panfrost。存档和设置保存在 banana/neroli/userdata，卸载后保留。",
     "genre": "模拟器"
+  },
+  "pocketmz": {
+    "summary": "仅支持 RG DS Plus。双屏运行 RPG Maker MV/MZ 游戏，支持触控操作、封面抓取和存档备份。",
+    "genre": "游戏工具",
+    "description": "PocketMZ 是面向 RG DS Plus 的 RPG Maker MV/MZ 游戏运行器和双屏启动器，需要 BananaOS 0.6.0 或更高版本。上屏显示游戏，下屏提供触控板、游戏菜单和变速等操作。支持收藏、游玩时长统计、状态标签、封面与截图轮播，也可为每款游戏单独设置按键和灵敏度。\n\n将游戏放入任一张存储卡的 roms/rpgmaker 目录，优先扫描第二张卡。存档和备份位于游戏所在卡的 roms/savestates/rpgmz 目录。商店更新保留设置、单独的游戏配置和本地游戏库。"
   }
 }
