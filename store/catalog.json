@@ -1167,6 +1167,58 @@
           "image": "assets/icon-64.png"
         }
       }
+    },
+    {
+      "id": "bananadeck",
+      "name": "BananaDeck",
+      "tile": "BananaDeck",
+      "kind": "app",
+      "developer": "acggxx",
+      "genre": "工具",
+      "players": "1",
+      "releasedate": "20261219T133529",
+      "accent": "#a5413d",
+      "summary": "双屏电脑副驾：上屏像素时钟与 QQ / Discord 消息镜像，下屏实时显示电脑 CPU / 内存 / GPU / 网络状态。",
+      "description": "BananaDeck 把 RG DS Plus / RG DS 变成电脑的第二块屏幕，同一 Wi-Fi 局域网直连，无需端口映射、无需登录账号，断网时上屏仍可继续当时钟。\n\n上屏（1024x768）：像素大时钟 HH:MM 与日期星期（完全本地走时）、QQ / Discord 消息镜像卡片（应用色标、标题、正文、相对时间、新消息闪烁与未读汇总，Y 键清空）、右上角连接状态标签与掌机电量标签。\n下屏（1024x768）：概览页显示 CPU / 内存 / GPU 三张环形仪表卡、网络速率与 60 秒曲线、前台窗口与开机时长、掌机电量；连接页提供自动发现、三步接入指引与电脑端下载二维码。底部按钮与 SELECT 键可打开主题选择菜单。\n\n主题与双语：内置粉色（珊瑚粉，默认）、蓝色（金属蓝）、黑色（EVA 初号机配色）三套直角像素网格主题，按主题名与预览图挑选并自动记忆；支持把自定义主题包放入 /data/BananaDeck/themes/ 覆盖 22 个颜色、背景、字体与上/下屏布局。中英双语随系统语言自适应，也可由 BANANADECK_LANG=zh|en 指定。\n\n电脑端（Windows 10 / 11）：BananaDeck-PC.exe 独立代理免安装 Python / 运行库，双击 BananaDeck-PC.bat 即可通过 LibreHardwareMonitor 读取硬件状态并转发 Windows 系统通知；掌机端为单个静态 aarch64 二进制 + 包内字体，解压即用。掌机安装后从 Ports 栏启动 BananaDeck。",
+      "icon": "apps/bananadeck/icon.png",
+      "screenshots": [
+        "apps/bananadeck/screen-top.png",
+        "apps/bananadeck/screen-bottom.png",
+        "apps/bananadeck/screen-connect.png"
+      ],
+      "devices": [
+        "rgds",
+        "rgds-plus"
+      ],
+      "release": {
+        "github": "acgxx/BananaDeck",
+        "tag_prefix": "v",
+        "asset": "BananaDeck-{version}-aarch64.zip"
+      },
+      "package": {
+        "root": "BananaDeck",
+        "dest": "/storage/.config/rocknixds/bananadeck",
+        "check": "bin/bananadeck",
+        "keep": [
+          "data"
+        ],
+        "executable": [
+          "launch.sh",
+          "bin/bananadeck"
+        ],
+        "version_file": "VERSION",
+        "version_match": "([0-9]+(?:[.][0-9]+)*)"
+      },
+      "menu": {
+        "system": "bananadeck",
+        "folder": "/storage/.config/rocknixds/apps/bananadeck",
+        "entry": "BananaDeck.sh",
+        "launch": "launch.sh",
+        "ports": false,
+        "media": {
+          "image": "assets/icon.png"
+        }
+      }
     }
   ]
 }
